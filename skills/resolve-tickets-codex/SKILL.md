@@ -5,9 +5,9 @@ description: "Batch-close one GitHub parent issue and its linked sub-issues: use
 
 # Resolve Tickets — Codex
 
-Run only when user explicitly invokes `$resolve-tickets-codex`. Workflow changes code, commits, and GitHub state. Discover the target worktree from the parent issue. Use it only for integration and whole-plan repair; each child implementation uses its own worktree.
+Run only when user explicitly invokes `$resolve-tickets-codex`. Workflow changes code, commits, and GitHub state. Input: exactly one open `parentIssue` number; do not accept an issue list or worktree path.
 
-Input: exactly one open `parentIssue` number. Do not accept an issue list or worktree path. Root owns GitHub writes, target-branch integration, cleanup, and final result. Every child prompt includes the parent issue, child issue, relevant recorded plan section, child acceptance criteria, child start SHA, and absolute child-worktree path.
+Root is an orchestrator: it owns preflight, GitHub state, worktrees, coordination, evidence review, verified-work integration, cleanup, and final reporting. It must never implement or edit child-issue code in a child or target worktree; each runnable child is implemented only by its dedicated subagent. The sole edit exception is a narrowly scoped target-worktree repair after all children close, during whole-plan review or delivery integration. Every child prompt includes the parent issue, child issue, relevant recorded plan section, child acceptance criteria, child start SHA, and absolute child-worktree path.
 
 ## Hard preflight gates
 
