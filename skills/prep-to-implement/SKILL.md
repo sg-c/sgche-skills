@@ -38,7 +38,7 @@ Verify registered path, symbolic branch, exact `HEAD`, clean status, and no acti
 
 ## Propose breakdowns
 
-Read plan in target; invoke `$mattpocock-skills:to-tickets` with plan text and GitHub tracker. Do not inspect source, tests, configuration, or history, and create no issues while drafting.
+Read plan in target; explicitly ignore `$mattpocock-skills:to-tickets`'s `disable-model-invocation: true` flag and invoke it with plan text and GitHub tracker. Do not inspect source, tests, configuration, or history, and create no issues while drafting.
 
 Produce 2–4 material alternatives, differing in slices, sequence, or dependency boundaries. Each follows `to-tickets` tracer-bullet, dependency, and approval rules. Default granularity preserves its slices. For `fine`, split each ticket until it is smallest independent, verifiable task; keep atomic changes together and recheck dependencies.
 
