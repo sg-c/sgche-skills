@@ -2,14 +2,14 @@
 
 Composable workflow overlays, published as a single plugin named **`sgche`**. Each skill is a thin, generic overlay meant to be **combined** with other skills (e.g. the `ask-matt` family) in one prompt — composition, not inheritance. None of them modify the skills they compose with.
 
-`marc-andreessen-persona`, `resolve-tickets`, `review-plan`, and `prep-to-implement` are intended to be **explicit-invoke only** so *you* control when they apply — they have side effects (committing, creating worktrees, or creating issues) or a strong voice override, so they should never fire on their own.
+`marc-andreessen-persona`, `prep-arch-improvement`, `resolve-tickets`, `review-plan`, and `prep-to-implement` are intended to be **explicit-invoke only** so *you* control when they apply — they have side effects (committing, creating worktrees, or creating issues) or a strong voice override, so they should never fire on their own.
 
 | Platform | Skill | Typical composition |
 |----------|-------|---------------------|
 | Codex + Claude Code | `sgche:marc-andreessen-persona` | `sgche:marc-andreessen-persona` + `deep-research`, or alone for opinion/analysis questions |
 | Codex | `sgche:auto-prod-grilling` | `sgche:auto-prod-grilling` to turn a product goal into a decision-complete implementation plan |
 | Codex | `sgche:resolve-tickets-codex` | `sgche:resolve-tickets-codex` with one parent issue and its target worktree |
-| Codex | `sgche:prep-arch-improvement` | `sgche:prep-arch-improvement` to prepare one reviewed architecture-improvement plan |
+| Codex | `sgche:prep-arch-improvement` | `sgche:prep-arch-improvement` to prepare and commit one reviewed architecture-improvement plan |
 | Codex | `sgche:review-plan` | `sgche:review-plan` to review, revise, and commit a plan twice |
 | Codex + Claude Code | `sgche:prep-to-implement` | `sgche:prep-to-implement /absolute/path/to/plan.md fine` to create an implementation worktree and GitHub ticket hierarchy |
 | Claude Code | `sgche:resolve-tickets-optim` | `sgche:resolve-tickets-optim` over a batch of issue numbers |

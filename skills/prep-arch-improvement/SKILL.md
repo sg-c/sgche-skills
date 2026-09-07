@@ -1,11 +1,11 @@
 ---
 name: prep-arch-improvement
-description: "Prepare a focused, reviewed Markdown implementation plan for one high-impact codebase architecture improvement. Use only when the user explicitly invokes $prep-arch-improvement and supplies an absolute repository path, optionally with a focus area or an explicit non-Strong candidate. This Codex-only workflow creates one temporary HTML architecture report, Markdown plans and other documentation artifacts, and delegates to separate architecture, selection, and review agents; it never modifies the target repository."
+description: "Prepare and commit a focused, reviewed Markdown implementation plan for one high-impact codebase architecture improvement. Use only when the user explicitly invokes $prep-arch-improvement and supplies an absolute repository path, optionally with a focus area or an explicit non-Strong candidate. This Codex-only workflow creates a temporary HTML architecture report, commits one plan under docs/plans/, and delegates to separate architecture, selection, and review agents; never self-activate."
 ---
 
 # Prepare Architecture Improvement
 
-Run this workflow only on the user's explicit request. It is Codex-only because it uses native collaboration tools. It is read-only in the target repository: do not update `CONTEXT.md`, create ADRs, edit code, or make commits. Put necessary documentation changes into the implementation plan instead.
+Run this workflow only on the user's explicit request. It is Codex-only because it uses native collaboration tools. Do not update `CONTEXT.md`, create ADRs, or edit code in the target repository. Create the plan under `docs/plans/` and commit only that plan; put other necessary documentation changes into the implementation plan instead.
 
 ## Artifact formats
 
@@ -45,9 +45,9 @@ Record an open question only when it is a material product, domain, policy, or o
 
 Have the architecture agent write a Markdown plan to:
 
-`/tmp/arch-improvement-plan-<opportunity-slug>-<YYYYMMDD>.md`
+`<repoPath>/docs/plans/<YYYYMMDD>-<opportunity-slug>.md`
 
-Derive `<opportunity-slug>` from the selected title as lowercase kebab-case. Use local time for the date. Exclude unrelated report candidates and other exploratory material.
+Derive `<opportunity-slug>` from the selected title as lowercase kebab-case. Use local time for the date. Create only the required parent directory and preserve unrelated changes. Exclude unrelated report candidates and other exploratory material.
 
 The plan must contain enough repository-specific context for a downstream implementation agent to complete the work without reopening the architecture investigation. Include:
 
@@ -67,6 +67,8 @@ Use `followup_task` on the architecture agent to apply concrete feedback once. U
 
 ## 6. Resolve human questions and finish
 
-If `## Open questions` is empty, return the absolute paths to the HTML report and reviewed plan.
+If `## Open questions` is empty, continue to commit the reviewed plan.
 
-Otherwise, present every open question to the human in one numbered batch, with its alternatives, recommendation, and implementation impact. After the human answers, use `followup_task` on the architecture agent to update the same plan: turn resolved answers into concise entries in `## Decisions made`, retain their rationale, and remove them from `## Open questions`. Do not perform another independent review. State that the plan was reviewed before the human-answer amendment, then return the report and final plan paths.
+Otherwise, present every open question to the human in one numbered batch, with its alternatives, recommendation, and implementation impact. After the human answers, use `followup_task` on the architecture agent to update the same plan: turn resolved answers into concise entries in `## Decisions made`, retain their rationale, and remove them from `## Open questions`. Do not perform another independent review. State that the plan was reviewed before the human-answer amendment, then continue to commit it.
+
+Re-read the final plan and inspect the path-limited diff. If the plan is valid and changed, commit only that plan as `docs(plan): create <name>`. Verify the committed path and contents, and preserve all unrelated staged and unstaged state exactly. If plan-only isolation is unsafe, pause rather than commit. Never create an empty commit. Report the report and plan paths, branch/worktree, and commit hash or `no changes`.
