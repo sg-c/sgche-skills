@@ -2,11 +2,12 @@
 
 Composable workflow overlays, published as a single plugin named **`sgche`**. Each skill is a thin, generic overlay meant to be **combined** with other skills (e.g. the `ask-matt` family) in one prompt — composition, not inheritance. None of them modify the skills they compose with.
 
-`marc-andreessen-persona`, `prep-arch-improvement`, `resolve-tickets`, `review-plan`, and `prep-to-implement` are intended to be **explicit-invoke only** so *you* control when they apply — they have side effects (committing, creating worktrees, or creating issues) or a strong voice override, so they should never fire on their own.
+`marc-andreessen-persona`, `prep-arch-improvement`, `resolve-tickets`, `review-plan`, `prep-to-implement`, and `hire-manager` are intended to be **explicit-invoke only** so *you* control when they apply — they have side effects (committing, creating worktrees, or creating issues) or a strong voice override, so they should never fire on their own.
 
 | Platform | Skill | Typical composition |
 |----------|-------|---------------------|
 | Codex + Claude Code | `sgche:marc-andreessen-persona` | `sgche:marc-andreessen-persona` + `deep-research`, or alone for opinion/analysis questions |
+| Codex | `sgche:hire-manager` | Start a project conversation with `sgche:hire-manager` to delegate tasks, track progress, and verify delivery |
 | Codex | `sgche:auto-prod-grilling` | `sgche:auto-prod-grilling` to turn a product goal into a decision-complete implementation plan |
 | Codex | `sgche:resolve-tickets-codex` | `sgche:resolve-tickets-codex` with one parent issue and its target worktree |
 | Codex | `sgche:prep-arch-improvement` | `sgche:prep-arch-improvement` to prepare and commit one reviewed architecture-improvement plan |
@@ -52,6 +53,7 @@ Use these explicit-invocation workflows in sequence:
 .codex-plugin/plugin.json         # declares the `sgche` plugin for Codex
 skills/marc-andreessen-persona/SKILL.md
 skills/auto-prod-grilling/SKILL.md
+skills/hire-manager/SKILL.md
 skills/resolve-tickets-codex/SKILL.md
 skills/prep-arch-improvement/SKILL.md
 skills/review-plan/SKILL.md
