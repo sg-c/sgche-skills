@@ -8,6 +8,7 @@ Composable workflow overlays, published as a single plugin named **`sgche`**. Ea
 |----------|-------|---------------------|
 | Codex + Claude Code | `sgche:marc-andreessen-persona` | `sgche:marc-andreessen-persona` + `deep-research`, or alone for opinion/analysis questions |
 | Codex | `sgche:hire-manager` | Start a project conversation with `sgche:hire-manager` to delegate tasks, track progress, and verify delivery |
+| Codex | `sgche:setup-code-style` | Set up a language-specific code style guide and static checks for a project |
 | Codex | `sgche:auto-prod-grilling` | `sgche:auto-prod-grilling` to turn a product goal into a decision-complete implementation plan |
 | Codex | `sgche:resolve-tickets-codex` | `sgche:resolve-tickets-codex` with one parent issue and its target worktree |
 | Codex | `sgche:prep-arch-improvement` | `sgche:prep-arch-improvement` to prepare and commit one reviewed architecture-improvement plan |
@@ -54,6 +55,7 @@ Use these explicit-invocation workflows in sequence:
 skills/marc-andreessen-persona/SKILL.md
 skills/auto-prod-grilling/SKILL.md
 skills/hire-manager/SKILL.md
+skills/setup-code-style/SKILL.md
 skills/resolve-tickets-codex/SKILL.md
 skills/prep-arch-improvement/SKILL.md
 skills/review-plan/SKILL.md
