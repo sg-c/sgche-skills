@@ -1,0 +1,20 @@
+{
+  "name": "sgche-skills",
+  "interface": {
+    "displayName": "sgche-skills"
+  },
+  "plugins": [
+    {
+      "name": "sgche",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

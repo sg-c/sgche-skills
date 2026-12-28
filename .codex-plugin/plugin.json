@@ -1,7 +1,7 @@
 {
   "name": "sgche",
-  "version": "0.1.39",
-  "description": "Codex-native plan-to-ticket preparation, product decisioning, ticket resolution, architecture planning, plan review, and blunt first-principles analysis.",
+  "version": "0.1.40",
+  "description": "Project management and code style setup for Codex.",
   "author": {
     "name": "Saiguang Che",
     "email": "stonnyaiqi@gmail.com",
@@ -11,20 +11,15 @@
   "repository": "https://github.com/sg-c/sgche-skills",
   "license": "MIT",
   "keywords": [
-    "skills",
-    "github",
-    "tickets",
-    "persona",
-    "workflow",
-    "product",
-    "architecture",
-    "plans"
+    "project management",
+    "code style",
+    "static checks"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "sgche",
-    "shortDescription": "Composable personal workflow overlays.",
-    "longDescription": "Codex-native product decisioning, batch ticket resolution, architecture-improvement planning, two-pass plan review, and a blunt first-principles analysis persona.",
+    "shortDescription": "Manage projects and set up code style.",
+    "longDescription": "Manage a project across a conversation with delegated tasks and a private ledger, or set up a project style guide and static checks.",
     "developerName": "Saiguang Che",
     "category": "Productivity",
     "capabilities": [
@@ -32,12 +27,8 @@
     ],
     "websiteURL": "https://github.com/sg-c/sgche-skills",
     "defaultPrompt": [
-      "Use sgche:marc-andreessen-persona on this analysis.",
-      "Use sgche:resolve-tickets-codex to close issues 42-45 efficiently.",
-      "Use sgche:prep-arch-improvement to prepare a reviewed plan for this repository.",
-      "Use sgche:auto-prod-grilling to turn this product goal into decisions and an implementation plan.",
-      "Use sgche:review-plan to review and revise this committed implementation plan twice.",
-      "Use sgche:prep-to-implement with /absolute/path/to/plan.md and fine granularity."
+      "Use sgche:hire-manager to manage this project across our conversation.",
+      "Use sgche:setup-code-style to set up a style guide and static checks for this project."
     ],
     "brandColor": "#2563EB"
   }
