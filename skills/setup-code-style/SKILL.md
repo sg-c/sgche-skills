@@ -1,14 +1,24 @@
 ---
 name: setup-code-style
-description: "Install or initialize a project code style guide from a bundled language profile when the user asks for one."
+description: "Install project code style guides and language-specific static checks when the user requests code style setup."
 ---
 
 # Set up code style
 
-Install a guide when the user requests one, using the target project's existing instructions and conventions. Ordinary code-writing requests do not trigger this skill. Do not modify unrelated files or edit tool configuration.
+Install guides and static checks when requested. Ordinary coding requests do not trigger this skill. Preserve unrelated instructions, configuration, and dependencies.
 
-1. Inspect the target project's language, existing style guides, agent instructions, and documented checks. Use the user's specified language if given. If the language or target is unclear, ask. If there is no matching bundled profile, explain that it is unsupported and ask for a profile or further direction; do not substitute another language.
-2. For Python, read [the Python profile](assets/python.md). It is the baseline for the guide. Keep its actionable rules and examples, adapting paths and references to checks that the target actually documents. Refer to Ruff or ty only if the project documents them. Do not edit their configuration. Additional languages can supply their own assets and routing here.
-3. For a project without a guide, create `docs/code-style.md`, unless the project has a more suitable documentation location. For an existing guide, preserve unrelated guidance and merge compatible missing rules into it. Follow existing project decisions where they conflict; report material conflicts instead of silently replacing them. Do not create a second competing guide.
-4. If an `AGENTS.md` link would make the guide discoverable, add a short relative link to the applicable instructions. Preserve existing text and avoid duplicate links. Create `AGENTS.md` only when useful. Respect existing symlinks and instructions on where to edit.
-5. Re-read the resulting guide and instructions. Check relative links and confirm that a repeat invocation would add no duplicate rules or links. Report the files changed, project-specific adaptations, and any conflicts or unsupported languages.
+## Supported languages
+
+| Language | Guide asset | Checks and configuration |
+| --- | --- | --- |
+| Python | [python.md](assets/python.md) | [Python checks](references/python-checks.md) |
+
+Add future languages as rows with their own assets and, where applicable, check references.
+
+## Workflow
+
+1. Inspect the target's languages, guides, agent instructions, dependency manager, configuration, and documented checks. Use languages specified by the user; otherwise infer them from the project. Ask if the target or intended languages are unclear. For unsupported languages, explain the gap and ask for a profile or direction; do not substitute another language.
+2. For each supported language, read its catalog entries. Use the guide as a baseline, retaining its actionable rules and examples. Adapt references to the target. Normalize the catalog language name to a lowercase hyphenated slug, and default to `docs/code-style-{language}.md`, such as `docs/code-style-python.md`. Use the project's established documentation location when appropriate. Distinct languages get distinct paths.
+3. Reuse an existing single-language guide and its links, including a generic filename. Merge compatible missing rules without duplicating or replacing unrelated guidance. If a generic guide already covers multiple languages, preserve it and its links; merge language rules into the appropriate existing sections where their scope is clear. If scope or conflicts are ambiguous, report them and ask before creating competing policy. Do not create a second guide for a language already covered.
+4. Add a short relative guide link to the applicable `AGENTS.md` if needed. Preserve existing text and links, avoid duplicates, and respect symlinks. Create the file if useful. Apply the language's checks reference, merging settings and using the existing dependency manager. Do not overwrite existing settings or add unrelated configuration.
+5. Run applicable checks and tests, and check links. Check that repeating setup would add no duplicate rules, links, dependencies, or configuration. Report files, adaptations, conflicts, and any failed or skipped checks.
