@@ -1,27 +1,26 @@
-# 项目代码风格
+# Project code style
 
-动笔前读目标模块、调用方和相关测试。局部改动检查受影响的调用路径。重构整个模块或流程时，按本指南检查该范围内原有的实现，包含本次未改写的分支。发现范围外的问题时单独记录。格式和导入顺序遵循项目已有的约定和工具配置。
+Read the module, its callers, and related tests before editing. Check affected call paths for a local change. When refactoring a whole module or workflow, review the whole scope, including branches you leave untouched. Record issues outside that scope separately. Follow the project's formatting and import order conventions and tool configuration.
 
-## 接口与状态
+## Interfaces and state
 
-- **定义合法输入。** 在入口拒绝不支持的组合，再写入或发送请求。例如，区间要求 `start <= end`。
-- **让调用者看得懂接口。** 对外或跨模块调用的接口要标注参数和返回类型。用途不同的返回值用具名字段，例如 `page.items` 和 `page.next_token`。含义清楚的短元组可以解包。
-- **用稳定值决定行为。** 资格、计数和状态转换依据状态码、枚举或布尔值。在输出给人时生成文案。沿同一状态检查它在哪里创建、更新和读取。把标签从 `"Expired"` 改成 `"Out of date"` 后，`state == "expired"` 选中的记录应相同。比较 `labels["expired"]` 生成的文字仍然依赖文案。
-- **说明调用者需要知道的行为。** 对外或跨模块调用的接口，以及行为不明显的函数，需要 docstring。按需说明副作用、返回值和可预期异常，例如读取是否更新缓存。
+- Reject unsupported input combinations at the entry point before writing data or sending requests. An interval requires `start <= end`.
+- Annotate parameter and return types for public and cross-module interfaces. Use named fields for values with different roles, such as `page.items` and `page.next_token`. You can unpack short tuples when their meaning is clear.
+- Add docstrings to public and cross-module interfaces and functions with unclear behavior. Describe side effects, returns, and expected exceptions where needed, including whether a read updates the cache.
+- Use status codes, enums, or booleans for eligibility, counts, and transitions. Trace each state through its creation, updates, and reads. Generate labels for display. Comparing against the output of `labels["expired"]` still makes decisions depend on the wording.
+- When a change affects state decisions, rename a label in a test and verify that the affected operations produce the same results. For example, change `"Expired"` to `"Out of date"` and check that `state == "expired"` selects the same records.
 
-## 异常、资源和并发
+## Exceptions, resources, and concurrency
 
-- **明确谁处理失败。** 缩小 `try` 范围，捕获能处理的异常。多处需要同一故障类别时，分类一次并共用结果。宽泛捕获应有明确的收尾或隔离职责，例如回滚后重抛。
-- **由持有资源的一方负责释放。** 资源支持上下文管理器时用 `with`，例如打开文件。手动管理资源时，用 `try/finally` 保证释放。
-- **合并重复请求时明确谁发布结果。** 在同一把锁下查找和登记共享任务。需要复核任务是否仍有效时，先复核，再写共享结果。发起者发布结果或异常并负责注销，等待者在锁外等。
-- **延迟格式化日志。** 分开传模板和参数，例如 `logger.debug("Read %s rows", count)`。
+- Keep `try` blocks narrow and catch exceptions you can handle. When several paths need the same failure category, classify the failure once and share the result. Use broad handlers for defined cleanup or failure isolation, such as rolling back and re-raising.
+- Have the resource owner release it. Use `with` when the resource supports a context manager and `try/finally` when managing it manually.
+- When coalescing duplicate requests, look up and register the shared task under the same lock. Check validity when needed before publishing. The initiator publishes the result or exception and unregisters the task. Waiters wait outside the lock.
+- Defer log formatting. Pass the template and arguments separately, as in `logger.debug("Read %s rows", count)`.
 
-## 函数和注释
+## Functions and comments
 
-- **按职责组织函数。** 函数接近 40 行时检查是否有独立步骤可拆。嵌套推导式难读时用循环。
-- **避免共享可变默认参数。** 默认参数在函数定义时求值，省略参数的调用会共用默认对象。避免用列表、字典或集合做默认值。省略参数时若需要新列表，可以用 `items=None` 表示省略，再在 `if items is None` 分支里执行 `items = []`。
-- **注释解释原因。** 例如，解释回调为什么必须在锁外执行。
+- Organize functions by responsibility. As a function approaches 40 lines, look for independent steps to extract. Use loops when nested comprehensions are hard to read.
+- Python evaluates defaults at definition time. Calls that omit an argument share its default object. Avoid list, dict, and set defaults. For a fresh list, use `items=None` and assign `items = []` if `items is None`.
+- Explain why in comments, such as why a callback must run outside the lock.
 
-写完运行项目已有的格式、静态检查和测试。改动或重构涉及状态判断时，在测试中换一处显示文案，验证相关操作结果保持一致。
-
-参考 [Google Python 风格指南](https://google.github.io/styleguide/pyguide.html)。
+Run the project's formatters, static checks, and tests after editing.
