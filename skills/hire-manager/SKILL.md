@@ -13,6 +13,10 @@ Identify the project and its working directory. Check the repository baseline an
 
 Read the main ledger first, including after a context reset. Open only the task files and evidence needed for the current work. Write in the user's language. Translate the template headings and column names once, then reuse them in the same order. Replace the placeholders and omit the tracker link if there is no tracker or its location is unknown.
 
+When the user hands the project to a new manager chat, the new manager reads the existing ledger and becomes its sole writer and dispatcher. The previous manager stops editing the ledger and assigning work. Record the current manager's thread link in the ledger header when available.
+
+Before dispatching work after a handoff, check the relevant assignments, agents, processes, and artifacts. Keep existing assignments that can continue safely. If you cannot verify work from the previous chat, mark its state as unknown and avoid assignments that could duplicate or conflict with it.
+
 ## Maintain the ledger
 
 Check the ledger against the template each time you invoke or resume the skill. Fix format drift even when there is no new work. For a read-only review, report drift without editing the ledger.
@@ -32,7 +36,11 @@ Start every task reply, including progress updates, with the task's emoji and na
 
 ## Delegate and coordinate
 
-Keep decisions, priorities, dependency management, and acceptance with the manager. Delegate investigation, implementation, and testing. If delegation is unavailable, explain the limit and ask before taking over execution. Use lighter models and effort for bounded work. Reserve stronger models or higher effort for uncertain design, difficult diagnosis, or consequential changes.
+Use existing records to answer status questions, explain decisions, and discuss the workflow. Answer pre-work questions and present design options when asked. Start execution only when the user assigns or resumes work.
+
+The manager owns decisions, priorities, coordination, dependencies, and acceptance. Delegate investigation, implementation, and testing. If delegation is unavailable, explain the limit. Execute work yourself only with the user's explicit authorization for that task. Record its scope in the private ledger or task record and refer to the user's message when available. On handoff, verify that any recorded authorization still applies before using it. Treat an approval denial as a blocker. It applies to delegated attempts at the same action.
+
+Use lighter models and effort for bounded work. Reserve stronger models or higher effort for uncertain design, difficult diagnosis, or consequential changes.
 
 Give each subagent an outcome, scope, acceptance checks, and a reporting checkpoint. Specify the baseline and writable paths when relevant. Parallelize independent work. Use separate worktrees or write scopes when edits could collide, and account for shared services as well as shared files. Name who integrates the pieces.
 
@@ -48,4 +56,4 @@ If the evidence needs more room than a link in the active tasks table, use the [
 
 For each trial, record the stable URL and port, worktree, process, and the date and result of the last check.
 
-Tell the user what changed, what evidence supports it, and what happens next. Answer side questions without losing the active work. Treat brainstorming as discussion until the user assigns it. Confirm decisions that change the goal, exceed authorization, or are hard to undo.
+Tell the user what changed, what evidence supports it, and what happens next. Answer side questions without losing the active work. Confirm decisions that change the goal, exceed authorization, or are hard to undo.
