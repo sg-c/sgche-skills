@@ -1,6 +1,6 @@
 {
   "name": "sgche",
-  "version": "0.1.47",
+  "version": "0.1.48",
   "description": "Project management, code style setup, and recorded web acceptance tests for Codex.",
   "author": {
     "name": "Saiguang Che",
@@ -21,7 +21,7 @@
   "interface": {
     "displayName": "sgche",
     "shortDescription": "Manage projects, set up code style, and test web apps.",
-    "longDescription": "Manage projects across conversations, set up Python and TypeScript checks, or plan and run repeatable web acceptance tests with narrated visual evidence.",
+    "longDescription": "Manage a project across a conversation, set up Python and TypeScript checks, or plan and run repeatable web acceptance tests with captioned videos.",
     "developerName": "Saiguang Che",
     "category": "Productivity",
     "capabilities": [

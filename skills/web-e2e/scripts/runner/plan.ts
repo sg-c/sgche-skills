@@ -14,7 +14,7 @@ const target = z.union([
   z.strictObject({ text }),
   z.strictObject({ css: text }),
 ]);
-const action = z.union([
+const targeted = z.union([
   z.strictObject({ click: text }),
   z.strictObject({ fill: z.strictObject({ target: text, value: z.string() }) }),
   z.strictObject({
@@ -24,6 +24,7 @@ const action = z.union([
   z.strictObject({ uncheck: text }),
   z.strictObject({ press: z.strictObject({ target: text, key: text }) }),
 ]);
+const action = z.union([targeted, z.strictObject({ reload: z.literal(true) })]);
 const expectation = z.union([
   text,
   z.strictObject({ visible: z.boolean() }),
@@ -49,7 +50,7 @@ const definition = z.strictObject({
 });
 export type Case = z.infer<typeof definition>;
 export type Targets = Record<string, z.infer<typeof target>>;
-export type Action = z.infer<typeof action>;
+export type Action = z.infer<typeof targeted>;
 export type Expectation = z.infer<typeof expectation>;
 
 /** Read the entire suite and reject unknown fields, aliases and ambiguous identifiers. */
@@ -86,7 +87,7 @@ export function loadSuite(root: string): { cases: Case[]; targets: Targets } {
     for (const [index, step] of test.steps.entries()) {
       const names = [
         ...Object.keys(step.expect),
-        ...step.actions.map(actionName),
+        ...step.actions.flatMap((a) => ('reload' in a ? [] : [actionName(a)])),
       ];
       for (const name of names) {
         if (!Object.hasOwn(targets, name)) {

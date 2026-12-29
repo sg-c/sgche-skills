@@ -22,8 +22,9 @@ function commit(): string | null {
   }
 }
 async function main(): Promise<number> {
-  const { positionals, values } = parseArgs({
+  const { positionals, values, tokens } = parseArgs({
     allowPositionals: true,
+    tokens: true,
     options: {
       wave: { type: 'string' },
       case: { type: 'string', multiple: true },
@@ -32,6 +33,13 @@ async function main(): Promise<number> {
       retries: { type: 'string', default: '0' },
     },
   });
+  for (const name of ['wave', 'url', 'retries']) {
+    if (
+      tokens.filter((t) => t.kind === 'option' && t.name === name).length > 1
+    ) {
+      throw new Error(`Select one --${name} per run`);
+    }
+  }
   const [command] = positionals;
   if (
     positionals.length !== 1 ||

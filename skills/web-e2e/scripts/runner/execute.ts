@@ -2,6 +2,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
+import { stripVTControlCharacters } from 'node:util';
 import {
   type Browser,
   expect,
@@ -106,10 +107,9 @@ async function verify(el: Locator, check: Check): Promise<void> {
 }
 
 function message(error: unknown): string {
-  return (error instanceof Error ? error.message : String(error)).slice(
-    0,
-    1500,
-  );
+  return stripVTControlCharacters(
+    error instanceof Error ? error.message : String(error),
+  ).slice(0, 1500);
 }
 function caption(row: StepResult): string {
   const failed = row.checks.find((c) => !c.passed);
@@ -160,7 +160,11 @@ async function runSteps(
     recorder.begin(step.motion);
     try {
       for (const action of step.actions) {
-        await act(locate(page, targets[actionName(action)]), action);
+        if ('reload' in action) {
+          await page.reload({ waitUntil: 'domcontentloaded' });
+        } else {
+          await act(locate(page, targets[actionName(action)]), action);
+        }
       }
       for (const [target, expected] of Object.entries(step.expect)) {
         const check: Check = {

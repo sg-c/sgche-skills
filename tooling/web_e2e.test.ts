@@ -151,6 +151,10 @@ test('never advances a wave and preserves the first failure after a successful r
   const base = ['run', '--url', url];
   assert.equal((await run(cwd, base)).code, 2);
   assert.equal(
+    (await run(cwd, [...base, '--wave', '1', '--wave', '2'])).code,
+    2,
+  );
+  assert.equal(
     (await run(cwd, [...base, '--wave', '1', '--case', 'W2'])).code,
     2,
   );
@@ -198,4 +202,43 @@ test('missing encoder degrades evidence without changing a passed assertion', as
   assert.equal(attempt.status, 'PASS');
   assert.equal(attempt.videoStatus, 'error');
   assert.equal(attempt.video, undefined);
+});
+
+test('a reload checks persisted UI state, not a prior success message', async (t) => {
+  const cwd = fixture(t),
+    url = await app(t, false);
+  writeFileSync(
+    join(cwd, '.e2e', 'cases', 'a.yaml'),
+    CASE +
+      [
+        '  - name: Reload after submit',
+        '    actions:',
+        '      - reload: true',
+        '    expect:',
+        '      Go: { visible: true }',
+        '      Result: { count: 1 }',
+        '      ResultText: { visible: false }',
+      ].join('\n'),
+  );
+  writeFileSync(
+    join(cwd, '.e2e', 'targets.yaml'),
+    `${TARGETS}ResultText: { text: "320" }\n`,
+  );
+  const out = await run(cwd, [
+    'run',
+    '--url',
+    url,
+    '--wave',
+    '1',
+    '--case',
+    'W1',
+  ]);
+  assert([0, 3].includes(out.code), out.output);
+  const { run: record } = readRun(cwd);
+  const attempt = record.results[0].attempts[0];
+  assert.equal(attempt.status, 'PASS');
+  assert.deepEqual(
+    attempt.steps[1].checks.map((c) => c.observed),
+    [true, 1, false],
+  );
 });

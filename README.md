@@ -35,6 +35,17 @@ pnpm check
 
 Run `pnpm fix` to apply safe lint fixes and formatting.
 
+## Web acceptance testing
+
+Ask Codex to “Use sgche:web-e2e to plan wave 1 for checkout and show me the cases.” After reviewing the plan, ask it to execute that wave. The [runner guide](skills/web-e2e/references/runner.md) covers local setup, replay, reports and optional S3 export. The [case format](skills/web-e2e/references/cases.md) includes an executable YAML example.
+
+To exercise the runner against a disposable local server, use Node 24, install the browser and run the integration tests. Set `FFMPEG_PATH` to an absolute FFmpeg executable with libx264 and subtitles support to require MP4 generation in the tests.
+
+```sh
+pnpm exec playwright install chromium --only-shell
+pnpm test:web-e2e
+```
+
 ## Python development
 
 Follow the [Python code style guide](skills/setup-code-style/assets/python.md).
