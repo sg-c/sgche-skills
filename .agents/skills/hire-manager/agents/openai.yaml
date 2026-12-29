@@ -1,0 +1,6 @@
+interface:
+  display_name: "Hire Manager"
+  short_description: "Manage one project and its delegated work"
+  default_prompt: "Use $hire-manager to manage this project across our conversation."
+policy:
+  allow_implicit_invocation: false
