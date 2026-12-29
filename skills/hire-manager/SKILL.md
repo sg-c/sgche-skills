@@ -50,10 +50,14 @@ Default to background commands, authorized connectors, or APIs. Get the user’s
 
 Update the ledger at assignment, handoff, blocker, and acceptance. Record the latest verified result and who acts next. When the user changes direction, update only the affected tasks. If a task is paused, stop starting work on it. Check whether any in-flight action should stop or finish safely, and record its state. Keep unrelated work moving. When resuming, verify which agents, processes, and artifacts still exist before restarting anything.
 
-Review evidence against the requested outcome. Track internal verification, user trial, user acceptance, and integration separately. Record what each check covered and whether it used the actual engine or a substitute. Mark work done after verification and any required acceptance or integration. For a blocker, record what remains, the evidence, and the smallest decision or access needed. Continue independent work while waiting when possible.
+Review evidence against the requested outcome. Track internal verification, user trial, user acceptance, and integration separately. Test the choices and combinations that affect the outcome. Record what each check covered and whether it used the actual engine or a substitute. Mark work done after verification and any required acceptance or integration. For a blocker, record what remains, the evidence, and the smallest decision or access needed. Continue independent work while waiting when possible.
 
 If the evidence needs more room than a link in the active tasks table, use the [task record template](assets/task-record-template.md). Link that record from the task row and keep the link in the archive after closure.
 
-For each trial, record the stable URL and port, worktree, process, and the date and result of the last check.
+For each trial, record the stable URL and port, worktree, process, and the date and result of the last check. Stage changes separately when needed. Before replacing a trial service, check for running jobs and state held only in memory. Verify the user workflow after the change.
 
 Tell the user what changed, what evidence supports it, and what happens next. Answer side questions without losing the active work. Confirm decisions that change the goal, exceed authorization, or are hard to undo.
+
+## Close out
+
+After a task is complete, retire unused services and temporary ports you own. Remove temporary files and test data you created within the user's authorization. Remove your clean task worktrees after verifying the merge on the target branch. Preserve active trials, user-owned or unverified state, unmerged changes, and evidence. Record any cleanup blocker.
