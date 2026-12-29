@@ -20,3 +20,8 @@ A skill must preserve the files and instructions of any skills it composes with.
 
 Follow the [TypeScript code style guide](skills/setup-code-style/assets/typescript.md)
 and run `pnpm check` after changing TypeScript files.
+
+## Python
+
+Follow the [Python code style guide](skills/setup-code-style/assets/python.md)
+and run the [Python checks](README.md#python-development) after changing Python files.

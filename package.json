@@ -5,6 +5,7 @@
   "packageManager": "pnpm@11.25.0",
   "scripts": {
     "check": "pnpm lint && pnpm format:check && pnpm typecheck",
+    "fix": "biome check --write --no-errors-on-unmatched .",
     "lint": "biome lint --no-errors-on-unmatched .",
     "format:check": "biome format --no-errors-on-unmatched .",
     "typecheck": "tsc --project tsconfig.json --noEmit"

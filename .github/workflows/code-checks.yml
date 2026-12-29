@@ -1,0 +1,61 @@
+name: Code checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.13.6'
+          python-version: '3.12'
+      - name: Install locked dependencies
+        id: install
+        run: uv sync --locked
+      - name: Apply safe fixes and format Python
+        run: |
+          uv run --no-sync ruff check --fix --exit-zero .
+          uv run --no-sync ruff format .
+      - name: Check Python
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: |
+          uv run --no-sync ruff check .
+          uv run --no-sync ruff format --check .
+          uv run --no-sync ty check
+      - name: Show changes to commit
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: git --no-pager diff --exit-code
+
+  typescript:
+    name: TypeScript
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+        with:
+          run_install: false
+      - name: Install locked dependencies
+        id: install
+        run: pnpm install --frozen-lockfile
+      - name: Apply safe fixes and format TypeScript
+        run: pnpm fix
+      - name: Check TypeScript
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm check
+      - name: Show changes to commit
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: git --no-pager diff --exit-code

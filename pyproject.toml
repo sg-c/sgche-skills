@@ -1,0 +1,10 @@
+[project]
+name = "sgche-skills"
+version = "0.0.0"
+requires-python = ">=3.12"
+
+[dependency-groups]
+dev = ["ruff>=0.17.8", "ty>=1.5.0"]
+
+[tool.ruff.lint]
+extend-select = ["B006", "B012", "G001", "G002", "G003", "G004", "SIM115"]
