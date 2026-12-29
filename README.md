@@ -20,3 +20,14 @@ To install from a local checkout, run these commands from the repository root.
 codex plugin marketplace add .
 codex plugin add sgche@sgche-skills
 ```
+
+## TypeScript development
+
+Follow the [TypeScript code style guide](skills/setup-code-style/assets/typescript.md).
+From the repository root, install the development tools and run lint, formatting,
+and type checks.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm check
+```

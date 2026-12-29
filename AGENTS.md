@@ -15,3 +15,8 @@ When changing the plugin or its skills, bump `version` in `.codex-plugin/plugin.
 Each `SKILL.md` uses YAML frontmatter with a `name` and a `description` that explains what the skill does and when it should trigger. For skills with side effects, such as committing changes or closing issues, state in both the description and body that they require explicit invocation. Codex plugin validation rejects the `disable-model-invocation` frontmatter field.
 
 A skill must preserve the files and instructions of any skills it composes with.
+
+## TypeScript
+
+Follow the [TypeScript code style guide](skills/setup-code-style/assets/typescript.md)
+and run `pnpm check` after changing TypeScript files.

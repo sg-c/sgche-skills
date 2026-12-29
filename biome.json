@@ -1,0 +1,30 @@
+{
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "includes": [
+      "**/*.{ts,tsx,mts,cts}",
+      "!**/*.d.{ts,mts,cts}",
+      "!!**/node_modules",
+      "!!**/dist",
+      "!!**/build",
+      "!!**/vendor"
+    ]
+  },
+  "formatter": {
+    "indentStyle": "space",
+    "indentWidth": 2
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "semicolons": "always"
+    }
+  },
+  "assist": {
+    "enabled": false
+  }
+}

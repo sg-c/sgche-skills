@@ -1,0 +1,5 @@
+*.ts text eol=lf
+*.tsx text eol=lf
+*.mts text eol=lf
+*.cts text eol=lf
+/biome.json text eol=lf
