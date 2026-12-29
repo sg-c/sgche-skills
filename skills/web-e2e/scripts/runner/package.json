@@ -1,0 +1,11 @@
+{
+  "name": "sgche-web-e2e",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "dependencies": {
+    "@playwright/test": "1.61.1",
+    "yaml": "2.9.1",
+    "zod": "4.3.6"
+  }
+}

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Web E2E"
+  short_description: "Plan web acceptance tests and record each attempt"
+  default_prompt: "Use $web-e2e to plan the first wave of acceptance tests for this local web app and show me the cases before running them."
+policy:
+  allow_implicit_invocation: false

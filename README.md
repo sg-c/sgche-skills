@@ -1,11 +1,12 @@
 # sgche-skills
 
-`sgche` is a Codex plugin with two skills.
+`sgche` is a Codex plugin with three skills.
 
 | Skill | What it does |
 | --- | --- |
 | [`sgche:hire-manager`](skills/hire-manager/SKILL.md) | Manage one project across a conversation, delegate tasks, and track delivery in a private ledger. |
 | [`sgche:setup-code-style`](skills/setup-code-style/SKILL.md) | Set up Python and TypeScript style guides and fill gaps in static checks with Ruff and ty for Python or Biome and `tsc --noEmit` for TypeScript. |
+| [`sgche:web-e2e`](skills/web-e2e/SKILL.md) | Explicitly request a test plan for a local web app, revise executable YAML cases, or replay a wave with a captioned video per attempt and an HTML report. |
 
 ## Install
 

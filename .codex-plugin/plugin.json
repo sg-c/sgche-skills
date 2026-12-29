@@ -1,7 +1,7 @@
 {
   "name": "sgche",
-  "version": "0.1.46",
-  "description": "Project management and code style setup for Codex.",
+  "version": "0.1.47",
+  "description": "Project management, code style setup, and recorded web acceptance tests for Codex.",
   "author": {
     "name": "Saiguang Che",
     "email": "stonnyaiqi@gmail.com",
@@ -13,13 +13,15 @@
   "keywords": [
     "project management",
     "code style",
-    "static checks"
+    "static checks",
+    "web testing",
+    "Playwright"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "sgche",
-    "shortDescription": "Manage projects and set up code style.",
-    "longDescription": "Manage a project across a conversation with delegated tasks and a private ledger, or set up Python and TypeScript style guides and fill gaps in static checks.",
+    "shortDescription": "Manage projects, set up code style, and test web apps.",
+    "longDescription": "Manage projects across conversations, set up Python and TypeScript checks, or plan and run repeatable web acceptance tests with narrated visual evidence.",
     "developerName": "Saiguang Che",
     "category": "Productivity",
     "capabilities": [
@@ -28,7 +30,8 @@
     "websiteURL": "https://github.com/sg-c/sgche-skills",
     "defaultPrompt": [
       "Use sgche:hire-manager to manage this project across our conversation.",
-      "Use sgche:setup-code-style to set up code style for this project."
+      "Use sgche:setup-code-style to set up code style for this project.",
+      "Use sgche:web-e2e to plan the first wave of acceptance tests for this local web app."
     ],
     "brandColor": "#2563EB"
   }
